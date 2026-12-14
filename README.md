@@ -8,12 +8,12 @@ This project complements [RTX Local LLM Lab](https://github.com/agammann/rtx-loc
 
 ## Run locally
 
-Download `lmstudio-local-ops-brief_1.0.1_source.zip` and `SHA256SUMS` from the [v1.0.1 release](https://github.com/agammann/lmstudio-local-ops-brief/releases/tag/v1.0.1), compare the ZIP's SHA-256 digest, and extract it. In PowerShell:
+Download `lmstudio-local-ops-brief_1.0.2_source.zip` and `SHA256SUMS` from the [v1.0.2 release](https://github.com/agammann/lmstudio-local-ops-brief/releases/tag/v1.0.2), compare the ZIP's SHA-256 digest, and extract it. In PowerShell:
 
 ```powershell
-Get-FileHash .\lmstudio-local-ops-brief_1.0.1_source.zip -Algorithm SHA256
-Expand-Archive .\lmstudio-local-ops-brief_1.0.1_source.zip -DestinationPath .\ops-brief
-cd .\ops-brief\lmstudio-local-ops-brief_1.0.1
+Get-FileHash .\lmstudio-local-ops-brief_1.0.2_source.zip -Algorithm SHA256
+Expand-Archive .\lmstudio-local-ops-brief_1.0.2_source.zip -DestinationPath .\ops-brief
+cd .\ops-brief\lmstudio-local-ops-brief_1.0.2
 python .\ops_brief.py --version
 python .\ops_brief.py --help
 ```
@@ -21,7 +21,7 @@ python .\ops_brief.py --help
 Developers can instead clone the pinned tag:
 
 ```powershell
-git clone --branch v1.0.1 --depth 1 https://github.com/agammann/lmstudio-local-ops-brief.git
+git clone --branch v1.0.2 --depth 1 https://github.com/agammann/lmstudio-local-ops-brief.git
 cd .\lmstudio-local-ops-brief
 ```
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+Show the local server and loaded-model prerequisites in CLI help and point to a saved fictional brief that can be reviewed offline.
+
 ## 1.0.1
 
 Local LM Studio requests now bypass automatic proxy configuration. Hosted requests retain Python's usual proxy selection, and both providers continue rejecting redirects. New handler-construction checks cover the local and hosted boundaries without routing a note through a proxy.

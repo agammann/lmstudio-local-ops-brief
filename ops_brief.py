@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 SAMPLE_INCIDENT = (
     "Sample: After an inference workstation reboot, the first model response "
