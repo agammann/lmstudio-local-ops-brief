@@ -138,7 +138,11 @@ def save_result(path, rendered):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Local runs require a running LM Studio server and a loaded model (lms ps). "
+               "For a saved fictional example, open examples/2026-10-02/local/default.json.",
+    )
     parser.add_argument("--version", action="version", version=f"ops-brief {VERSION}")
     parser.add_argument("--provider", choices=("lmstudio", "openai"), default="lmstudio",
                         help="local LM Studio by default; openai explicitly sends the note to OpenAI")
