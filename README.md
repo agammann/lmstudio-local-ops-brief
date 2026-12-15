@@ -10,6 +10,8 @@ This project complements [RTX Local LLM Lab](https://github.com/agammann/rtx-loc
 
 Open the [saved fictional brief](examples/2026-10-02/local/default.json) or print it from the project folder with Python 3.10+. This reads a file without starting a model or making any requests.
 
+The file lists provider `lmstudio` and model ID `ops-brief-qa-20261002`. The [October 2 verification](VERIFICATION.md#actual-output-review) documents the real Qwen3 4B run. A stub can return the same labels while testing only HTTP handling.
+
 ```powershell
 python -m json.tool examples/2026-10-02/local/default.json
 ```
