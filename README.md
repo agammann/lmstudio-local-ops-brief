@@ -6,6 +6,16 @@ The tool checks the response format and keeps the original note beside the resul
 
 This project complements [RTX Local LLM Lab](https://github.com/agammann/rtx-local-llm-lab), which measures local inference performance. This one explores a practical use of structured output.
 
+## Preview a saved brief offline
+
+Open the [saved fictional brief](examples/2026-10-02/local/default.json) or print it from the project folder with Python 3.10+. This reads a file without starting a model or making any requests.
+
+```powershell
+python -m json.tool examples/2026-10-02/local/default.json
+```
+
+The first response after a reboot took about 45 seconds. Later responses took 2–3 seconds. No customer outage was reported. The cause is unknown.
+
 ## Run locally
 
 Download `lmstudio-local-ops-brief_1.0.3_source.zip` and `SHA256SUMS` from the [v1.0.3 release](https://github.com/agammann/lmstudio-local-ops-brief/releases/tag/v1.0.3), compare the ZIP's SHA-256 digest, and extract it. In PowerShell:
@@ -36,10 +46,6 @@ lms server start --port 1234 --bind 127.0.0.1
 ```
 
 **Before running the command below**, check that LM Studio is serving on `http://127.0.0.1:1234` and `lms ps` lists the loaded model as `ops-brief`. A loopback stub can test HTTP handling but cannot verify inference.
-
-**Without a model**, open the [saved fictional brief](examples/2026-10-02/local/default.json) or run `python -m json.tool examples/2026-10-02/local/default.json` from the project folder. Reading this file makes no requests.
-
-**Takeaway from the saved brief** — After a reboot, the first response took about 45 seconds. Later responses took 2–3 seconds. No customer outage was reported. The cause is unknown. Check GPU placement and model-load timing before drawing conclusions.
 
 For a new local draft with the loaded model:
 
