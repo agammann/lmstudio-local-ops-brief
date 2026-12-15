@@ -6,6 +6,7 @@ import json
 import os
 import tempfile
 import threading
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -114,6 +115,41 @@ class BriefValidationTests(unittest.TestCase):
                 main()
             self.assertEqual(result.exception.code, 2)
             send.assert_not_called()
+
+    def test_local_connection_failure_shows_setup_and_preserves_output(self):
+        for options, endpoint, bind in [
+            ([], "127.0.0.1:1234", "127.0.0.1"),
+            (["--url", "http://[::1]:4321/private-prefix"], "[::1]:4321/...", "::1"),
+        ]:
+            with self.subTest(endpoint=endpoint), tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "brief.json"
+                output.write_text("previous result")
+                args = ["ops_brief.py", "--model", "ops-brief", "--output", str(output),
+                        "--incident", "private-note", *options]
+                failure = urllib.error.URLError(ConnectionRefusedError("private-detail"))
+                with patch("sys.argv", args), patch("ops_brief.post_json", side_effect=failure) as send, \
+                        contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(main(), 1)
+                send.assert_called_once()
+                message = err.getvalue()
+                self.assertIn(f"http://{endpoint}/v1/chat/completions", message)
+                port = 4321 if options else 1234
+                self.assertIn(f"lms server start --port {port} --bind {bind}", message)
+                self.assertIn("lms load qwen3-4b-instruct-2507", message)
+                self.assertIn("--identifier ops-brief", message)
+                self.assertIn("lms ps", message)
+                self.assertNotIn("private-", message)
+                self.assertEqual(out.getvalue(), "")
+                self.assertEqual(output.read_text(), "previous result")
+
+    def test_url_credentials_rejected_without_echo_or_request(self):
+        args = ["ops_brief.py", "--model", "fixture", "--url", "http://user:private-value@localhost:1234"]
+        with patch("sys.argv", args), patch("ops_brief.post_json") as send, \
+                contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit) as result:
+            main()
+        self.assertEqual(result.exception.code, 2)
+        self.assertNotIn("private-value", err.getvalue())
+        send.assert_not_called()
 
     def test_local_opener_disables_automatic_proxy_resolution(self):
         for url in ("http://127.0.0.1:1234", "http://localhost:1234", "http://[::1]:1234"):

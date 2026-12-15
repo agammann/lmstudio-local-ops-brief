@@ -186,7 +186,7 @@ def main():
     except ValueError:
         parser.error("--url must be a valid local HTTP address")
     if (address.scheme != "http" or address.hostname not in {"127.0.0.1", "localhost", "::1"}
-            or address.username or address.password or address.query or address.fragment):
+            or address.username is not None or address.password is not None or address.query or address.fragment):
         parser.error("--url must be a local HTTP address")
 
     request = {
@@ -216,7 +216,27 @@ def main():
                                      "strict": True, "schema": BRIEF_SCHEMA}},
             }, api_key=api_key)
         else:
-            reply = post_json(args.url, "/v1/chat/completions", request)
+            path = "/v1/chat/completions"
+            try:
+                reply = post_json(args.url, path, request)
+            except urllib.error.HTTPError:
+                raise
+            except (urllib.error.URLError, ConnectionError, TimeoutError):
+                host = "[::1]" if address.hostname == "::1" else address.hostname
+                port = address.port if address.port is not None else 80
+                bind = "::1" if address.hostname == "::1" else "127.0.0.1"
+                # Keep any user-supplied base path out of diagnostics.
+                prefix = "/..." if address.path.strip("/") or address.params else ""
+                print(
+                    f"Could not reach LM Studio at http://{host}:{port}{prefix}{path}.\n"
+                    "Start the local server.\n"
+                    f"  lms server start --port {port} --bind {bind}\n"
+                    "If you downloaded the sample model, load it.\n  "
+                    "lms load qwen3-4b-instruct-2507 --gpu max --context-length 4096 --identifier ops-brief --yes\n"
+                    "Run lms ps and retry with --model set to the loaded identifier.",
+                    file=sys.stderr,
+                )
+                return 1
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         content = response_content(reply, args.provider)
         brief = validate_brief(json.loads(content))
