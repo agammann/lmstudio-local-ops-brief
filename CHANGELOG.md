@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+Show the loopback endpoint and LM Studio server, model loading and status commands when a local connection fails.
+
 ## 1.0.2
 
 Show the local server and loaded-model prerequisites in CLI help and point to a saved fictional brief that can be reviewed offline.
