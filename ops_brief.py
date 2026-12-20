@@ -4,6 +4,7 @@ import argparse
 import getpass
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -76,6 +77,28 @@ def validate_brief(brief):
     if not isinstance(brief["handoff_note"], str) or not brief["handoff_note"].strip():
         raise ValueError("handoff_note must be a nonempty string")
     return brief
+
+
+NUMBER = r"[+-]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)"
+MEASUREMENT = re.compile(
+    rf"(?<![\w.])({NUMBER})(?:\s*(?:[-–—]|to|and)\s*({NUMBER}))?\s*"
+    r"(%|(?:percent|ms|milliseconds?|s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?|[kmgt]i?b)\b)",
+    re.IGNORECASE,
+)
+
+
+def measurements(text):
+    """Collect explicit values and units, including both ends of a range."""
+    units = {"percent": "%", "millisecond": "ms", "second": "s", "sec": "s",
+             "minute": "min", "hour": "h", "hr": "h"}
+    values = set()
+    for first, last, unit in MEASUREMENT.findall(text):
+        unit = unit.lower()
+        unit = units.get(unit.rstrip("s"), unit)
+        for number in (first, last):
+            if number:
+                values.add((number.replace(",", ""), unit))
+    return values
 
 
 def post_json(base_url, path, payload, api_key=None):
@@ -240,6 +263,11 @@ def main():
         elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         content = response_content(reply, args.provider)
         brief = validate_brief(json.loads(content))
+        source = measurements(args.incident)
+        statements = [*brief["reported_facts"], *brief["unknowns"], *brief["next_checks"], brief["handoff_note"]]
+        if any(measurements(text) - source for text in statements):
+            print("Warning: the draft contains a measurement not found in the source note. "
+                  "Human review required before handoff.", file=sys.stderr)
         result = {
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "model": reply.get("model", args.model),

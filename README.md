@@ -102,6 +102,8 @@ Incomplete responses, refusals, invalid fields, API redirects, and responses lar
 
 Schema validation establishes structure, not truth. Check every observation and proposed action against the source. The program does not execute the suggested checks or make changes to a workstation.
 
+On main, both providers warn on stderr when a draft contains a measurement absent from the note. The warning leaves the JSON, save message and exit status unchanged. This check compares written values and common units for time, percentages and storage. It can flag unit conversions and miss a value attributed to the wrong event. Review the source even when there is no warning.
+
 ## Verification and examples
 
 See the [v1 release checks](RELEASE_VERIFICATION.md) for the current source ZIP and first local/hosted requests. The earlier results below retain their original dates.

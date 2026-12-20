@@ -28,6 +28,40 @@ class BriefValidationTests(unittest.TestCase):
     def test_accepts_complete_brief(self):
         self.assertEqual(validate_brief(self.brief), self.brief)
 
+    def test_changed_measurements_warn_only_on_stderr(self):
+        for field, text in [("reported_facts", "First response took 450 seconds."),
+                            ("handoff_note", "Latency rose from 0 ms to 80 ms."),
+                            ("handoff_note", "Latency rose to 45 ms."),
+                            ("reported_facts", "First response took 1,450 seconds.")]:
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:
+                brief = dict(self.brief)
+                brief[field] = [text] if field == "reported_facts" else text
+                reply = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(brief)}}]}
+                args = ["ops_brief.py", "--model", "fixture", "--incident", "Private: 45 seconds, 20 ms to 80 ms."]
+                output = Path(tmp) / "brief.json"
+                if field == "handoff_note":
+                    args.extend(["--output", str(output)])
+                with patch("sys.argv", args), patch("ops_brief.post_json", return_value=reply), \
+                        contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(main(), 0)
+                self.assertIn("Human review", err.getvalue())
+                self.assertNotIn("Private", err.getvalue())
+                if field == "handoff_note":
+                    self.assertEqual(out.getvalue(), f"Saved {output}\n")
+                    record = json.loads(output.read_text(encoding="utf-8"))
+                else:
+                    record = json.loads(out.getvalue())
+                self.assertEqual(record["brief"], brief)
+
+    def test_grounded_measurements_do_not_warn(self):
+        self.brief["handoff_note"] = "First response: 45s. Later: 2\u20133 seconds. CPU: 13%."
+        reply = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(self.brief)}}]}
+        args = ["ops_brief.py", "--model", "fixture", "--incident", "45 seconds, then 2-3 seconds. CPU: 13 percent."]
+        with patch("sys.argv", args), patch("ops_brief.post_json", return_value=reply), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(main(), 0)
+        self.assertEqual(err.getvalue(), "")
+
     def test_rejects_invented_field(self):
         self.brief["root_cause"] = "Unknown"
         with self.assertRaises(ValueError):
@@ -82,6 +116,7 @@ class BriefValidationTests(unittest.TestCase):
         self.assertEqual(kwargs["api_key"], "fixture-visitor-key")
         self.assertNotIn("fixture-visitor-key", out.getvalue() + err.getvalue())
         self.assertEqual(json.loads(out.getvalue())["provider"], "openai")
+        self.assertIn("Human review", err.getvalue())
 
     def test_missing_or_malformed_hosted_key_makes_no_request(self):
         for key in ("", "secret\ninvalid"):
