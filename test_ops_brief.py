@@ -25,6 +25,12 @@ class BriefValidationTests(unittest.TestCase):
             "handoff_note": "Capture model-load timing before changing settings.",
         }
 
+    def test_local_refusal_overrides_valid_content(self):
+        message = {"content": json.dumps(self.brief), "refusal": "Declined"}
+        reply = {"choices": [{"finish_reason": "stop", "message": message}]}
+        with self.assertRaisesRegex(ValueError, "declined"):
+            response_content(reply, "lmstudio")
+
     def test_accepts_complete_brief(self):
         self.assertEqual(validate_brief(self.brief), self.brief)
 

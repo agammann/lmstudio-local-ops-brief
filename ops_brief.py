@@ -143,7 +143,10 @@ def response_content(reply, provider):
         choice = reply["choices"][0]
         if choice.get("finish_reason") != "stop":
             raise ValueError("LM Studio response was interrupted or reached its output limit")
-        content = choice["message"]["content"]
+        message = choice["message"]
+        if message.get("refusal"):
+            raise ValueError("LM Studio declined to produce a brief")
+        content = message["content"]
     if not isinstance(content, str) or not content.strip():
         raise ValueError("API response did not contain brief text")
     return content
