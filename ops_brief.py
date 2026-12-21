@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 LOCAL_URL = "http://127.0.0.1:1234"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 MAX_RESPONSE_BYTES = 128 * 1024
@@ -84,7 +84,7 @@ def validate_brief(brief):
 
 NUMBER = r"[+-]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)"
 MEASUREMENT = re.compile(
-    rf"(?<![\w.])({NUMBER})(?:\s*(?:[-–—]|to|and)\s*({NUMBER}))?\s*"
+    rf"(?<![\w.])({NUMBER})(?:\s*(?:[-–—]|to|and)\s*({NUMBER}))?(?:-|\s*)"
     r"(%|(?:percent|ms|milliseconds?|s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?|[kmgt]i?b)\b)",
     re.IGNORECASE,
 )

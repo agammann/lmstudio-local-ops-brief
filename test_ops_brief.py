@@ -32,6 +32,7 @@ class BriefValidationTests(unittest.TestCase):
         for field, text in [("reported_facts", "First response took 450 seconds."),
                             ("handoff_note", "Latency rose from 0 ms to 80 ms."),
                             ("handoff_note", "Latency rose to 45 ms."),
+                            ("handoff_note", "Investigate the 5-minute delay."),
                             ("reported_facts", "First response took 1,450 seconds.")]:
             with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:
                 brief = dict(self.brief)
@@ -54,9 +55,9 @@ class BriefValidationTests(unittest.TestCase):
                 self.assertEqual(record["brief"], brief)
 
     def test_grounded_measurements_do_not_warn(self):
-        self.brief["handoff_note"] = "First response: 45s. Later: 2\u20133 seconds. CPU: 13%. Reboot: 5 mins."
+        self.brief["handoff_note"] = "First response: 45s. Later: 2\u20133 seconds. CPU: 13%. Reboot: 5 mins. Retry: 6 mins."
         reply = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(self.brief)}}]}
-        args = ["ops_brief.py", "--model", "fixture", "--incident", "45 seconds, then 2-3 seconds. CPU: 13 percent. Reboot: 5 minutes."]
+        args = ["ops_brief.py", "--model", "fixture", "--incident", "45 seconds, then 2-3 seconds. CPU: 13 percent. Reboot: 5 minutes. Retry: 6-minute wait."]
         with patch("sys.argv", args), patch("ops_brief.post_json", return_value=reply), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
             self.assertEqual(main(), 0)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+Both providers now warn on stderr when a draft introduces a measurement absent from the source note. The check recognizes `5 mins`, `5 minutes` and `5-minute` as the same duration. The warning leaves the saved JSON and exit status unchanged.
+
 ## 1.0.3
 
 Show the loopback endpoint and LM Studio server, model loading and status commands when a local connection fails.
