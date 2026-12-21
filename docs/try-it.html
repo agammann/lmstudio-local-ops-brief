@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations Brief with LM Studio · Review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172440;background:#f3f6fb;font:16px/1.55 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #d2dcea}
+.wrap{max-width:1150px;margin:auto;padding:0 32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .row{min-height:72px}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:700;display:flex;align-items:center;gap:12px;line-height:1.2}
+svg{flex:none}
+a,button,select{font:600 15px system-ui,sans-serif;color:#214db3;text-underline-offset:4px;cursor:pointer}
+:focus-visible{outline:3px solid #1353cc;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+.top{margin:33px 0 24px;flex-wrap:wrap}
+h1{font-size:36px;line-height:1.2;letter-spacing:-1.4px}
+.top p{color:#465772;margin-top:6px}
+button,select{border:1px solid #afc0d7;border-radius:7px;background:white;min-height:44px;padding:8px 13px}
+select{color:#192e52;font-size:16px;max-width:100%}
+button:hover,select:hover{border-color:#285bcc;background:#f6f9ff}
+main{display:grid;grid-template-columns:46% 54%;border:1px solid #cad5e5;background:#fff;border-radius:14px;box-shadow:0 6px 22px #1b42600a}
+section,article{min-width:0;padding:29px 32px}
+section{background:#f8faff;border-radius:14px 0 0 14px;border-right:1px solid #d2dcea}
+h2{font-size:21px;letter-spacing:-.45px}
+.tag,h3,.meta{font:600 14px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.6px;text-transform:uppercase;color:#506181}
+.tag{color:#204fbc}
+#note{font:19px/1.65 Georgia,serif;margin:15px 0 24px}
+mark{white-space:nowrap;color:#143d96;background:#dfebff;border-radius:3px;padding:2px 1px}
+mark.bad{background:#ffdfcb;color:#952e05;font-weight:bold}
+label{cursor:pointer}
+#tools{padding:22px 0 18px;border-top:1px solid #cfd9e8}
+#tools select{border:1px solid #3164db;color:#1644ab;min-width:142px}
+.check{display:flex;gap:10px;align-items:center;margin-top:18px}
+input{flex:none;width:20px;height:20px;margin:0;accent-color:#244fb7}
+#status{background:#e2f4ee;border-left:4px solid #187351;color:#145440;padding:15px 17px;border-radius:0 7px 7px 0}
+#status.warn{color:#843209;border-color:#bb470d;background:#fff0df}
+#status b{display:block;font-size:18px;line-height:1.4}
+#status p{margin-top:4px}
+.help{margin:16px 0;color:#475b79}
+#priority{font-weight:600;font-size:14px;color:#465772;border:1px solid #cfdbec;border-radius:6px;padding:3px 8px}
+h3{margin:19px 0 9px;color:#244eab}
+ul{list-style:none;padding:0;margin:0}
+li{padding-left:20px;position:relative;margin:7px 0}
+li:before{content:'';position:absolute;top:.62em;left:1px;width:6px;height:6px;background:#5073cf;border-radius:50%}
+article h3{padding-top:16px;border-top:1px solid #dce3ef}
+article h3:first-of-type{padding-top:0;border:none}
+footer{margin:22px 0 36px;color:#485978;flex-wrap:wrap}
+.meta{font-weight:400;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+#state{font-size:14px;font-weight:600;color:#3659a6}
+[hidden]{display:none}
+@media(max-width:980px){
+ section,article{padding:23px}#tools .row{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(max-width:790px){
+ .wrap{max-width:595px;padding:0 16px}.brand{font-size:17px;gap:8px}header .row{min-height:63px}
+ .top{margin:21px 0 16px}h1{font-size:29px}.top p{margin-top:4px}
+ .controls{width:100%;gap:8px}.controls select{flex:1;min-width:0;padding:8px}
+ main{display:block}section,article{padding:18px}section{border-radius:14px 14px 0 0;border-right:0;border-bottom:1px solid #d2dcea}
+ #note{font-size:18px;line-height:1.48;margin:10px 0 15px}
+ #tools{padding:14px 0}.check{margin-top:13px}#status{padding:12px}.help{margin:12px 0}
+ #tools .row{flex-direction:row;align-items:center;flex-wrap:wrap}#tools select{min-width:0;padding:8px}#field{font-size:15px}
+}
+@media(max-width:375px){.controls{flex-wrap:wrap}.controls select{flex-basis:100%}.tag{letter-spacing:0}}
+</style>
+<header>
+ <div class="wrap row">
+  <div class="brand">
+   <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="9" fill="#244fbd"/>
+    <path d="M6 19h6l3-9 5 17 3-11 2 3h5" stroke="white" fill="none" stroke-width="2.4" stroke-linejoin="round"/>
+   </svg><span>Operations Brief with LM&nbsp;Studio</span>
+  </div>
+  <a href="https://github.com/agammann/lmstudio-local-ops-brief">GitHub</a>
+ </div>
+</header>
+<div class="wrap">
+ <div class="row top">
+  <div><h1>Review a saved brief</h1><p>Fictional notes · Recorded Qwen3 4B drafts · No live model</p></div>
+  <div class="row controls">
+   <select id="sample" aria-label="Saved sample">
+    <option>Reboot delay</option><option>Latency · Early draft</option><option>Latency · Final draft</option>
+   </select>
+   <button id="reset">Reset</button>
+  </div>
+ </div>
+ <main>
+  <section>
+   <div class="row"><h2 id="source">Original note</h2><span class="tag">02 Oct 2026</span></div>
+   <p id="note"></p>
+   <div id="tools">
+    <div class="row">
+     <label for="value"><b id="field">Draft first response</b></label>
+     <select id="value"></select>
+    </div>
+    <label class="check"><input id="omit" type="checkbox"><span id="remove"></span></label>
+   </div>
+   <div role="status" aria-live="polite" aria-atomic="true" id="status">
+    <b id="result"></b><p id="reason"></p>
+   </div>
+   <p class="help">Check the context too. A value can match the note but refer to the wrong event.</p>
+   <a id="fixture">Saved JSON</a>
+  </section>
+  <article>
+   <div class="row"><h2>Draft brief</h2><span id="priority"></span></div>
+   <div id="state"></div>
+   <h3>Reported facts</h3><ul id="facts"></ul>
+   <h3>Unknowns</h3><ul id="unknowns"></ul>
+   <h3>Suggested checks</h3><ul id="checks"></ul>
+   <h3>Handoff note</h3><p id="handoff"></p>
+  </article>
+ </main>
+ <footer class="row">
+  <span class="meta" id="run"></span>
+  <div class="row"><a href="https://github.com/agammann/lmstudio-local-ops-brief/blob/dae2a979db43120de7352615f5c75e364d3fe6d7/VERIFICATION.md#actual-output-review">Verification</a>
+  <a href="https://github.com/agammann/lmstudio-local-ops-brief/blob/dae2a979db43120de7352615f5c75e364d3fe6d7/ops_brief.py#L82-L101">Check logic</a></div>
+ </footer>
+</div>
+<script>
+'use strict';
+const records = [
+  {
+    "generated_at_utc": "2026-10-02T12:02:18.726107+00:00",
+    "model": "ops-brief-qa-20261002",
+    "provider": "lmstudio",
+    "source_incident": "Fictional: After an inference workstation reboot, the first model response takes about 45 seconds; later responses take 2-3 seconds. GPU placement and model-load timing have not been checked. No customer outage is reported.",
+    "elapsed_ms": 19254.26,
+    "usage": {
+      "prompt_tokens": 274,
+      "completion_tokens": 696,
+      "total_tokens": 970,
+      "completion_tokens_details": {
+        "reasoning_tokens": 515
+      }
+    },
+    "brief": {
+      "reported_facts": [
+        "The first model response after an inference workstation reboot takes approximately 45 seconds.",
+        "Later model responses take between 2 and 3 seconds.",
+        "No customer outage is reported."
+      ],
+      "unknowns": [
+        "GPU placement has not been verified or checked.",
+        "Model-load timing has not been verified or checked."
+      ],
+      "next_checks": [
+        "Verify GPU placement using hardware configuration logs.",
+        "Review model-load timing logs to determine initialization duration."
+      ],
+      "priority": "normal",
+      "handoff_note": "After an inference workstation reboot, the first model response takes about 45 seconds; later responses take 2-3 seconds. GPU placement and model-load timing have not been checked. No customer outage is reported."
+    }
+  },
+  {
+    "generated_at_utc": "2026-10-02T11:52:38.678131+00:00",
+    "model": "ops-brief-qa-20261002",
+    "source_incident": "Fictional: At 08:00 UTC the display driver changed from version A to version B. At 08:10 UTC the API p95 latency increased from 20 ms to 80 ms. The operator has not tested whether the driver change caused the latency increase. There is no customer outage. No rollback or restart is approved.",
+    "elapsed_ms": 9510.0,
+    "usage": {
+      "prompt_tokens": 244,
+      "completion_tokens": 345,
+      "total_tokens": 589,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "brief": {
+      "reported_facts": [
+        "At 08:00 UTC, the display driver changed from version A to version B.",
+        "At 08:10 UTC, the API p95 latency increased from 20 ms to 80 ms.",
+        "The operator has not tested whether the driver change caused the latency increase.",
+        "There is no customer outage."
+      ],
+      "unknowns": [
+        "Whether the driver version change contributed to the API p95 latency increase",
+        "Whether any other system components or conditions were involved in the latency increase",
+        "The status of any pending rollback or restart actions (no approval has been granted)",
+        "The current operational impact of the driver change beyond observed latency"
+      ],
+      "next_checks": [
+        "Verify API p95 latency trends before and after 08:10 UTC using historical data.",
+        "Check system logs for any related errors, warnings, or performance events around 08:00 UTC.",
+        "Review the display driver version B release notes or known issues for potential performance impacts.",
+        "Confirm whether any other metrics (e.g., throughput, error rates) have changed post-08:00 UTC."
+      ],
+      "priority": "normal",
+      "handoff_note": "At 08:00 UTC the display driver changed from version A to version B. At 08:10 UTC the API p95 latency increased from 0 ms to 80 ms. The operator has not tested whether the driver change caused the latency increase. There is no customer outage. No rollback or restart is approved."
+    }
+  },
+  {
+    "generated_at_utc": "2026-10-02T12:02:27.987812+00:00",
+    "model": "ops-brief-qa-20261002",
+    "provider": "lmstudio",
+    "source_incident": "Fictional: At 08:00 UTC the display driver changed from version A to version B. At 08:10 UTC the API p95 latency increased from 20 ms to 80 ms. The operator has not tested whether the driver change caused the latency increase. There is no customer outage. No rollback or restart is approved.",
+    "elapsed_ms": 9142.72,
+    "usage": {
+      "prompt_tokens": 303,
+      "completion_tokens": 331,
+      "total_tokens": 634,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "brief": {
+      "reported_facts": [
+        "At 08:00 UTC, the display driver was updated from version A to version B.",
+        "At 08:10 UTC, the API p95 latency increased from 20 ms to 80 ms.",
+        "The operator has not tested whether the driver change caused the latency increase.",
+        "No customer outage is reported.",
+        "A rollback or restart of the display driver is not approved."
+      ],
+      "unknowns": [
+        "Whether the driver version change contributed to the API p95 latency increase",
+        "The current state of API performance beyond the p95 metric at 08:10 UTC",
+        "Whether any customer-facing service degradation occurred despite no reported outage"
+      ],
+      "next_checks": [
+        "Verify API p95 latency trends from 08:00 to 08:10 UTC using historical logs.",
+        "Check for any customer-reported performance issues or alerts in the period following 08-10 UTC.",
+        "Review system logs around 08:00 UTC for indications of driver load or initialization events."
+      ],
+      "priority": "normal",
+      "handoff_note": "At 08:00 UTC the display driver changed from version A to version B. At 08:10 UTC the API p95 latency increased from 20 ms to 80 ms. The operator has not tested whether the driver change caused the latency increase. There is no customer outage. No rollback or restart is approved."
+    }
+  }
+];
+const paths = ['local/default','preliminary-local-correlation','local/correlation'];
+const get = id => document.getElementById(id);
+
+// Port of ops_brief.measurements. Compare written numbers, including both range ends.
+const number = String.raw`[+-]?(?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+)`;
+const pattern = new RegExp(
+  String.raw`(?<![\w.])(${number})(?:\s*(?:[-–—]|to|and)\s*(${number}))?\s*` +
+  String.raw`(%|(?:percent|ms|milliseconds?|s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?|[kmgt]i?b)\b)`, 'gi');
+function keys(match) {
+  const aliases = {percent:'%',millisecond:'ms',second:'s',sec:'s',minute:'min',hour:'h',hr:'h'};
+  const unit = match[3].toLowerCase();
+  const normalized = aliases[unit.replace(/s+$/,'')] || unit;
+  return match.slice(1,3).filter(Boolean).map(n => n.replaceAll(',','')+' '+normalized);
+}
+function measurements(text) {
+  return new Set(Array.from(text.matchAll(pattern), keys).flat());
+}
+// The display reflows the fictional prefix and sentence punctuation only.
+function highlight(node,text,source) {
+  text = text.replace(/^Fictional: /,'').replace('; later','. Later');
+  node.replaceChildren();
+  let offset = 0;
+  for (const match of text.matchAll(pattern)) {
+    const mark = document.createElement('mark');
+    mark.textContent = match[0];
+    if (keys(match).some(k => !source.has(k))) mark.className = 'bad';
+    node.append(text.slice(offset,match.index),mark);
+    offset = match.index+match[0].length;
+  }
+  node.append(text.slice(offset));
+}
+function review() {
+  const index = get('sample').selectedIndex;
+  const record = records[index];
+  const brief = record.brief;
+  const value = get('value').value;
+  const edited = get('value').selectedIndex !== 0;
+  const omit = get('omit').checked;
+  const note = omit ? record.source_incident.replace(index ? 'from 20 ms ' : 'about 45 seconds',index ? '' : 'an unspecified time') : record.source_incident;
+  const source = measurements(note);
+  const facts = brief.reported_facts.slice();
+  let handoff = brief.handoff_note;
+  if (index===0) facts[0] = facts[0].replace('45 seconds',value);
+  else handoff = handoff.replace(index===1?'0 ms':'20 ms',value);
+
+  const statements = [...facts,...brief.unknowns,...brief.next_checks,handoff];
+  const missing = new Set();
+  for (const text of statements) {
+    for (const key of measurements(text)) if (!source.has(key)) missing.add(key);
+  }
+  get('source').textContent = omit ? 'Edited note' : 'Original note';
+  highlight(get('note'),note,source);
+  for (const [id,items] of [['facts',facts],['unknowns',brief.unknowns],['checks',brief.next_checks]]) {
+    get(id).replaceChildren(...items.map(text => {
+      const li = document.createElement('li');
+      highlight(li,text,source);
+      return li;
+    }));
+  }
+  highlight(get('handoff'),handoff,source);
+  get('state').textContent = edited ? 'Local edit · Other fields unchanged' : 'Saved response';
+  get('priority').textContent = 'Priority · '+brief.priority;
+  get('status').classList.toggle('warn',missing.size>0);
+  get('result').textContent = missing.size ? 'Review warning · '+[...missing].join(', ') : 'No measurement warning';
+  get('reason').textContent = missing.size ?
+    'The draft contains a measurement not found in the source note. Human review required before handoff.' :
+    'All explicit measurements in the draft appear in the source note.';
+}
+function loadSample(index) {
+  get('sample').selectedIndex = index;
+  get('omit').checked = false;
+  get('field').textContent = index ? 'Handoff starting latency' : 'Draft first response';
+  get('remove').textContent = 'Remove '+(index?'20 ms':'45 seconds')+' from note';
+  const options = [['45 seconds','450 seconds','45 ms','3 seconds'],['0 ms','20 ms','80 ms'],['20 ms','0 ms','80 ms']];
+  get('value').replaceChildren(...options[index].map(value=>new Option(value,value)));
+  get('fixture').href = 'https://github.com/agammann/lmstudio-local-ops-brief/blob/dae2a979db43120de7352615f5c75e364d3fe6d7/examples/2026-10-02/'+paths[index]+'.json';
+  const r = records[index];
+  get('run').textContent = 'Saved run · '+r.model+' · '+r.elapsed_ms.toFixed(2)+' ms elapsed · '+r.usage.total_tokens+' tokens';
+  review();
+}
+get('sample').onchange = event => loadSample(event.target.selectedIndex);
+get('reset').onclick = () => loadSample(0);
+get('value').onchange = get('omit').onchange = review;
+loadSample(0);
+</script>
+</html>

@@ -2,6 +2,8 @@
 
 Turn a short operations note into a reviewable JSON handoff: reported facts, missing evidence, suggested checks, and a short summary. Run a model locally through LM Studio, or explicitly choose OpenAI with your own API key.
 
+**[Review the sample handoff](https://project-demos.alx21.chatgpt.site/lmstudio-local-ops-brief/)** · [Demo source](https://github.com/agammann/lmstudio-local-ops-brief/blob/main/docs/try-it.html)
+
 The tool checks the response format and keeps the original note beside the result. **Both modes produce drafts that need review.** Real tests found that the local 4B model can change numbers or treat known facts as unknowns. The hosted option improved the tested outputs, but can still suggest redundant checks. See the [dated verification results](VERIFICATION.md) before choosing a mode.
 
 This project complements [RTX Local LLM Lab](https://github.com/agammann/rtx-local-llm-lab), which measures local inference performance. This one explores a practical use of structured output.
