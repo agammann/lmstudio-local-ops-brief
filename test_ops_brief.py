@@ -54,9 +54,9 @@ class BriefValidationTests(unittest.TestCase):
                 self.assertEqual(record["brief"], brief)
 
     def test_grounded_measurements_do_not_warn(self):
-        self.brief["handoff_note"] = "First response: 45s. Later: 2\u20133 seconds. CPU: 13%."
+        self.brief["handoff_note"] = "First response: 45s. Later: 2\u20133 seconds. CPU: 13%. Reboot: 5 mins."
         reply = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(self.brief)}}]}
-        args = ["ops_brief.py", "--model", "fixture", "--incident", "45 seconds, then 2-3 seconds. CPU: 13 percent."]
+        args = ["ops_brief.py", "--model", "fixture", "--incident", "45 seconds, then 2-3 seconds. CPU: 13 percent. Reboot: 5 minutes."]
         with patch("sys.argv", args), patch("ops_brief.post_json", return_value=reply), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
             self.assertEqual(main(), 0)

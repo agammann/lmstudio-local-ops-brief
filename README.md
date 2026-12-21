@@ -108,7 +108,7 @@ On main, both providers warn on stderr when a draft contains a measurement absen
 
 ## Verification and examples
 
-See the [v1 release checks](RELEASE_VERIFICATION.md) for the current source ZIP and first local/hosted requests. The earlier results below retain their original dates.
+The [release verification record](RELEASE_VERIFICATION.md) covers the 1.0.0 source ZIP, the first local and hosted requests, and the 1.0.1 proxy checks. See the [changelog](CHANGELOG.md) for later fixes.
 
 ```powershell
 python -m unittest -v
@@ -136,5 +136,3 @@ The [original sample](examples/sample-brief.json) is a historical local response
 - [LM Studio structured output](https://lmstudio.ai/docs/developer/openai-compat/structured-output)
 - [LM Studio CLI](https://lmstudio.ai/docs/cli)
 - [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create)
-
-MIT licensed. See [LICENSE](LICENSE).
