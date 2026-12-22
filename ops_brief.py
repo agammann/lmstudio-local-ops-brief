@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 LOCAL_URL = "http://127.0.0.1:1234"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 MAX_RESPONSE_BYTES = 128 * 1024

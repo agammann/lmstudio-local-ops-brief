@@ -22,12 +22,12 @@ The first response after a reboot took about 45 seconds. Later responses took 2â
 
 ## Run locally
 
-Download `lmstudio-local-ops-brief_1.0.4_source.zip` and `SHA256SUMS` from the [v1.0.4 release](https://github.com/agammann/lmstudio-local-ops-brief/releases/tag/v1.0.4), compare the ZIP's SHA-256 digest, and extract it. In PowerShell:
+Download `lmstudio-local-ops-brief_1.0.5_source.zip` and `SHA256SUMS` from the [v1.0.5 release](https://github.com/agammann/lmstudio-local-ops-brief/releases/tag/v1.0.5), compare the ZIP's SHA-256 digest, and extract it. In PowerShell:
 
 ```powershell
-Get-FileHash .\lmstudio-local-ops-brief_1.0.4_source.zip -Algorithm SHA256
-Expand-Archive .\lmstudio-local-ops-brief_1.0.4_source.zip -DestinationPath .\ops-brief
-cd .\ops-brief\lmstudio-local-ops-brief_1.0.4
+Get-FileHash .\lmstudio-local-ops-brief_1.0.5_source.zip -Algorithm SHA256
+Expand-Archive .\lmstudio-local-ops-brief_1.0.5_source.zip -DestinationPath .\ops-brief
+cd .\ops-brief\lmstudio-local-ops-brief_1.0.5
 python .\ops_brief.py --version
 python .\ops_brief.py --help
 ```
@@ -35,7 +35,7 @@ python .\ops_brief.py --help
 Developers can instead clone the pinned tag:
 
 ```powershell
-git clone --branch v1.0.4 --depth 1 https://github.com/agammann/lmstudio-local-ops-brief.git
+git clone --branch v1.0.5 --depth 1 https://github.com/agammann/lmstudio-local-ops-brief.git
 cd .\lmstudio-local-ops-brief
 ```
 
